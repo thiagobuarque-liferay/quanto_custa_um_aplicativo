@@ -1,3 +1,6 @@
+:root {
+	--background-color: #3d3935;
+}
 * {
 	box-sizing: border-box;
 }
@@ -17,7 +20,7 @@ body {
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 
-	background-color: #3d3935;
+	background-color: var(--background-color);
 	color: #fff;
 
 	font-weight: 300;
@@ -26,12 +29,13 @@ body {
 	align-items: center;
 	justify-content: center;
 
-	padding: 15px;
+	padding: 0 16px;
 }
 
 button,
 input {
 	border: none;
+	padding: 0;
 	background: none;
 	outline: none;
 }

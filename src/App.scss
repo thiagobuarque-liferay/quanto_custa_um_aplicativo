@@ -1,3 +1,7 @@
+#root {
+	width: 100%;
+}
+
 #footer {
 	width: 100%;
 	position: fixed;
@@ -71,5 +75,35 @@
 	}
 	100% {
 		left: calc(100% + 20px);
+	}
+}
+
+.hide_element {
+	display: none !important;
+}
+
+.fade_in {
+	animation: 0.1s ease-out 0s fadeIn forwards;
+}
+
+@keyframes fadeIn {
+	0% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 1;
+	}
+}
+
+.fade_out {
+	animation: 0.1s ease-out 0s fadeOut forwards;
+}
+
+@keyframes fadeOut {
+	0% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
 	}
 }

@@ -1,0 +1,38 @@
+#header {
+	position: fixed;
+	top: 0;
+	left: 0;
+
+	width: 100%;
+
+	padding: 24px;
+
+	display: grid;
+	grid-template-columns: 40% 20% 40%;
+
+	text-align: center;
+
+	#btn_previous_question {
+		justify-self: start;
+		color: #fff;
+
+		> span {
+			font-size: 18px;
+			margin: 0;
+			line-height: 0;
+		}
+	}
+
+	#current_question {
+		justify-self: center;
+	}
+
+	#app_price {
+		justify-self: end;
+	}
+
+	#current_question,
+	#app_price {
+		font-family: "GothamRoundedBold";
+	}
+}

@@ -4,9 +4,9 @@ import ImgIntro from "../../images/intro.png";
 
 import "./home.styles.scss";
 
-const Home = () => {
+const Home = ({ _ref, nextQuestion }) => {
 	return (
-		<main>
+		<main ref={_ref}>
 			<img id="home_img" src={ImgIntro} alt="mobile aplication design" />
 			<h1 id="home_main_text" className="title">
 				Quanto custa criar um <span className="blue_highlight">aplicativo</span>?
@@ -14,7 +14,7 @@ const Home = () => {
 			<p id="home_description">
 				Calcule rapidamente o custo para poder criar a sua APP respondendo a estas simples perguntas.
 			</p>
-			<button id="btn_start" className="highlight_button">
+			<button id="btn_start" className="highlight_button" onClick={nextQuestion}>
 				INICIO
 			</button>
 		</main>
