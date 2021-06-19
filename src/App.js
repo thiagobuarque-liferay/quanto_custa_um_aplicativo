@@ -1,33 +1,90 @@
 import { useState, useRef, useEffect } from "react";
 import "./App.scss";
 
-import Header from "./components/Header";
 import Home from "./components/Home";
 import Question from "./components/Question";
+import Result from "./components/Result";
 
-import { questions } from "./questions";
+import { questions as _questions } from "./questions";
 
-import { fadeInElement, fadeOutElement } from "./utils.js";
-
-questions.forEach((question) => {
-	question.images.forEach((img, i) => (question.images[i] = require(`./images/answers/${img}.png`)));
-});
+import { fadeInElement, fadeOutElement, currencyFormatter } from "./utils.js";
 
 function App() {
 	const currentQuestion = useRef(0);
 	const $home = useRef(null);
-	const [stackPrices, setStackPrices] = useState([]);
+	const $result = useRef(null);
+
+	const [questions, setQuestions] = useState(_questions);
+	let imagesLoaded = useRef(false);
+
+	const stackPrices = useRef([]);
 
 	let refQuestions = useRef([]);
+
+	if (!imagesLoaded.current)
+		(() => {
+			imagesLoaded.current = true;
+			let aux = [...questions];
+			aux.forEach((question) => {
+				question.images.forEach((img, i) => (question.images[i] = require(`./images/answers/${img}.png`)));
+			});
+			setQuestions(aux);
+		})();
 
 	const nextQuestion = () => {
 		currentQuestion.current += 1;
 		if (currentQuestion.current === 1) fadeOutElement($home.current);
-		else if (currentQuestion.current > 1 && currentQuestion.current <= questions.length)
+		else if (currentQuestion.current > 1 && currentQuestion.current < questions.length) {
 			fadeOutElement(refQuestions.current[currentQuestion.current - 2]);
+		}
 		setTimeout(() => {
 			fadeInElement(refQuestions.current[currentQuestion.current - 1]);
-		}, 250);
+		}, 200);
+	};
+
+	const previousQuestion = () => {
+		if (currentQuestion.current - 1 < 0) return;
+
+		currentQuestion.current -= 1;
+		fadeOutElement(refQuestions.current[currentQuestion.current]);
+		setTimeout(() => {
+			fadeInElement(refQuestions.current[currentQuestion.current - 1]);
+		}, 200);
+	};
+
+	const updateQuestionAnswer = (answerId, questionId) => {
+		let aux = [...questions];
+		aux[questionId - 1].currentAnswer = Number(answerId - 1);
+		setQuestions(aux);
+	};
+
+	const updateCurrentPrice = async (answerId, questionId) => {
+		let _currentQuestion = currentQuestion.current;
+		let _stackPrices = stackPrices.current;
+
+		let newStackPrices = [..._stackPrices];
+		let answerPrice = questions[_currentQuestion - 1].prices[answerId - 1];
+		if (_currentQuestion === 1) {
+			newStackPrices.push(answerPrice);
+		} else {
+			let previousPrice = _stackPrices[_stackPrices.length - 1];
+			let newTotalPrice = previousPrice + answerPrice;
+			newStackPrices.push(newTotalPrice);
+		}
+		stackPrices.current = newStackPrices;
+		const questionHeaderPrice = document.querySelector(
+			`#question_${Number(questionId) + 1} > .question_header > span.app_price`,
+		);
+		let currentPrice = stackPrices.current[stackPrices.current.length - 1];
+		let formattedPrice = currencyFormatter.format(currentPrice);
+		questionHeaderPrice.innerHTML = formattedPrice;
+	};
+
+	const showResults = () => {
+		fadeOutElement(refQuestions.current[currentQuestion.current - 1]);
+		setTimeout(() => {
+			fadeInElement($result.current);
+		}, 200);
 	};
 
 	const answerQuestion = (e) => {
@@ -37,21 +94,14 @@ function App() {
 		e.target.classList.add("current_answer");
 
 		let answerId = e.target.getAttribute("answer-id");
-		setTimeout(() => {
-			let newStackPrices = [...stackPrices];
-			let answerPrice = questions[currentQuestion.current - 1].prices[answerId - 1];
-			console.log("old R$" + newStackPrices);
-			if (currentQuestion.current === 1) {
-				newStackPrices.push(answerPrice);
-			} else {
-				let previousPrice = stackPrices[stackPrices.length - 1];
-				let newTotalPrice = previousPrice + answerPrice;
-				newStackPrices.push(newTotalPrice);
-			}
-			console.log("new R$" + newStackPrices);
-			setStackPrices(newStackPrices);
-		}, 500);
-		setTimeout(() => nextQuestion(), 1000);
+		let questionId = e.target.getAttribute("question-id");
+
+		if (currentQuestion.current + 1 > questions.length) showResults();
+		else {
+			setTimeout(() => nextQuestion(), 1000);
+			updateCurrentPrice(answerId, questionId);
+			updateQuestionAnswer(answerId, questionId);
+		}
 	};
 
 	useEffect(() => {
@@ -60,20 +110,25 @@ function App() {
 
 	return (
 		<>
-			<Header currentPrice={stackPrices[stackPrices.length - 1]} />
 			<Home _ref={$home} nextQuestion={nextQuestion} />
-			{questions.map((question, i) => {
-				return (
-					<Question
-						key={i}
-						id={question.id}
-						title={question.title}
-						answers={question.answers}
-						images={question.images}
-						answerQuestion={answerQuestion}
-					/>
-				);
-			})}
+			<div id="questions_container">
+				{questions.map((question, i) => {
+					return (
+						<Question
+							key={i}
+							id={question.id}
+							title={question.title}
+							answers={question.answers}
+							images={question.images}
+							answerQuestion={answerQuestion}
+							previousQuestion={previousQuestion}
+							totalQuestion={questions.length}
+						/>
+					);
+				})}
+			</div>
+
+			<Result _ref={$result} questions={questions} />
 
 			<div id="footer">
 				<p>Patrocinado pela </p>

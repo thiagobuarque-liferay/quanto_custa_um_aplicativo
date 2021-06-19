@@ -1,4 +1,4 @@
-#header {
+.question_header {
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -12,7 +12,11 @@
 
 	text-align: center;
 
-	#btn_previous_question {
+	@media screen and (min-width: 1024px) {
+		padding: 32px;
+	}
+
+	button.btn_previous_question {
 		justify-self: start;
 		color: #fff;
 
@@ -23,16 +27,21 @@
 		}
 	}
 
-	#current_question {
+	span.current_question {
 		justify-self: center;
 	}
 
-	#app_price {
+	span.app_price {
 		justify-self: end;
 	}
 
-	#current_question,
-	#app_price {
+	span.current_question,
+	span.app_price {
 		font-family: "GothamRoundedBold";
 	}
+}
+
+.hide_previous_question {
+	pointer-events: none !important;
+	opacity: 0 !important;
 }
