@@ -18,3 +18,18 @@ export const currencyFormatter = new Intl.NumberFormat("pt-BR", {
 	currency: "BRL",
 	maximumSignificantDigits: 3,
 });
+
+export const growElementHeight = (element) => {
+	let finalSize = 0;
+	let children = [...element.children];
+
+	let compStyle;
+	let height;
+	children.forEach((child) => {
+		compStyle = window.getComputedStyle(child);
+		height = compStyle.getPropertyValue("height");
+		height = height.split("px")[0];
+		finalSize += Number(height);
+	});
+	element.style.height = `${finalSize}px`;
+};

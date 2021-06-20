@@ -42,7 +42,7 @@ export let questions = [
 	},
 	{
 		id: 5,
-		title: "O seu apicativo precisa de um sistema de login?",
+		title: "O seu aplicativo precisa de um sistema de login?",
 		answers: ["Sim, com redes sociais e email", "Sim, apenas com email", "Não é necessário login", "Ainda não sei"],
 		prices: [2720, 1700, 0, 1.36],
 		images: ["answer-5-1", "answer-5-2", "answer-5-3", "answer-5-4"],

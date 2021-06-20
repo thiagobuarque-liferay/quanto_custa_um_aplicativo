@@ -6,7 +6,7 @@ import "./home.styles.scss";
 
 const Home = ({ _ref, nextQuestion }) => {
 	return (
-		<main ref={_ref}>
+		<main ref={_ref} className="mobile_container">
 			<img id="home_img" src={ImgIntro} alt="mobile aplication design" />
 			<h1 id="home_main_text" className="title">
 				Quanto custa criar um <span className="blue_highlight">aplicativo</span>?

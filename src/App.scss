@@ -1,5 +1,7 @@
 #root {
 	width: 100%;
+	height: 100%;
+	position: relative;
 }
 
 #footer {
@@ -31,12 +33,16 @@
 	margin: 0.3rem 0 0 0;
 }
 
+.mobile_container {
+	padding: 0 16px;
+}
+
 .blue_highlight {
-	color: #14e2cd;
+	color: var(--color-highlight-blue);
 }
 
 .highlight_button {
-	background-image: linear-gradient(to left, #7a56f4, #14e2cd);
+	background-image: linear-gradient(to left, #7a56f4, var(--color-highlight-blue));
 
 	border-radius: 5px;
 

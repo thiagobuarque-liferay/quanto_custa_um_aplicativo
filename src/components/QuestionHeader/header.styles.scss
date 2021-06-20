@@ -1,5 +1,5 @@
-.question_header {
-	position: fixed;
+.header {
+	position: absolute;
 	top: 0;
 	left: 0;
 
@@ -16,7 +16,7 @@
 		padding: 32px;
 	}
 
-	button.btn_previous_question {
+	button._btn_previous {
 		justify-self: start;
 		color: #fff;
 

@@ -4,10 +4,10 @@ import "./header.styles.scss";
 
 const QuestionHeader = ({ currentQuestion, totalQuestion, previousQuestion }) => {
 	return (
-		<div className="question_header">
+		<div className="header">
 			<button
 				onClick={previousQuestion}
-				className={`btn_previous_question${currentQuestion === 1 ? ` hide_previous_question` : ``}`}
+				className={`_btn_previous${currentQuestion === 1 ? ` hide_previous_question` : ``}`}
 			>
 				<span>←</span> Anterior
 			</button>

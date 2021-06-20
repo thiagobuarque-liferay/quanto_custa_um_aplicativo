@@ -34,7 +34,7 @@ function App() {
 	const nextQuestion = () => {
 		currentQuestion.current += 1;
 		if (currentQuestion.current === 1) fadeOutElement($home.current);
-		else if (currentQuestion.current > 1 && currentQuestion.current < questions.length) {
+		else if (currentQuestion.current > 1 && currentQuestion.current <= questions.length) {
 			fadeOutElement(refQuestions.current[currentQuestion.current - 2]);
 		}
 		setTimeout(() => {
@@ -73,7 +73,7 @@ function App() {
 		}
 		stackPrices.current = newStackPrices;
 		const questionHeaderPrice = document.querySelector(
-			`#question_${Number(questionId) + 1} > .question_header > span.app_price`,
+			`#question_${Number(questionId) + 1} > .header > span.app_price`,
 		);
 		let currentPrice = stackPrices.current[stackPrices.current.length - 1];
 		let formattedPrice = currencyFormatter.format(currentPrice);
@@ -111,23 +111,21 @@ function App() {
 	return (
 		<>
 			<Home _ref={$home} nextQuestion={nextQuestion} />
-			<div id="questions_container">
-				{questions.map((question, i) => {
-					return (
-						<Question
-							key={i}
-							id={question.id}
-							title={question.title}
-							answers={question.answers}
-							images={question.images}
-							answerQuestion={answerQuestion}
-							previousQuestion={previousQuestion}
-							totalQuestion={questions.length}
-						/>
-					);
-				})}
-			</div>
 
+			{questions.map((question, i) => {
+				return (
+					<Question
+						key={i}
+						id={question.id}
+						title={question.title}
+						answers={question.answers}
+						images={question.images}
+						answerQuestion={answerQuestion}
+						previousQuestion={previousQuestion}
+						totalQuestion={questions.length}
+					/>
+				);
+			})}
 			<Result _ref={$result} questions={questions} />
 
 			<div id="footer">

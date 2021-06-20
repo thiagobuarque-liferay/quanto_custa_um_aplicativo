@@ -1,22 +1,101 @@
 section#section_result {
 	width: 100%;
+	min-height: 100%;
 
-	padding: 0 8px;
+	overflow: scroll;
+
+	position: relative;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
 
 	text-align: center;
 
-	div#container_sharing_options {
-		margin-top: 16px;
-
-		span#container_sharing_label {
-			font-weight: bold;
+	div#result_body {
+		margin-top: 70px;
+		transition: all 0.3s ease-out;
+		h2#estimative_cost_label,
+		h1#final_price {
+			font-family: "GothamRoundedBold";
 		}
 
-		div#container_sharing_buttons {
-			margin-top: 8px;
+		span#result_section_label {
+			font-size: 14px;
+		}
+
+		h2#estimative_cost_label {
+			font-size: 20px;
+		}
+
+		h1#final_price {
+			font-size: 40px;
+			margin-top: 0px;
+		}
+
+		p#projects_announcement {
+			line-height: 1.3;
+			a#our_projects {
+				color: var(--color-highlight-blue);
+				text-decoration: none;
+			}
+		}
+
+		button.highlight_button {
+			width: 100%;
+			height: 70px;
+
+			text-align: center;
+
+			cursor: pointer;
+		}
+	}
+}
+
+div#container_sharing_options {
+	margin-top: 24px;
+
+	span#container_sharing_label {
+		font-family: "GothamRoundedBold";
+	}
+
+	div#container_sharing_buttons {
+		margin-top: 16px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		button.share_button {
+			width: 35px;
+			height: 35px;
+
+			margin: 0 5px;
+			border-radius: 3px;
+
 			display: flex;
 			align-items: center;
 			justify-content: center;
+
+			.social_brand {
+				width: 14px;
+			}
+
+			span.share_button_label {
+				display: none;
+			}
+		}
+
+		button#btn_share__facebook {
+			background: #3b5998;
+		}
+		button#btn_share__linkedin {
+			background: #007bb6;
+		}
+		button#btn_share__google_plus {
+			background: #dd4b39;
+		}
+		button#btn_share__twitter {
+			background: #00aced;
 		}
 	}
 }

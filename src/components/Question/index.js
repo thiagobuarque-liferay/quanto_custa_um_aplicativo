@@ -8,8 +8,8 @@ const Question = ({ id, title, answers, images, answerQuestion, totalQuestion, p
 	return (
 		<section className="question hide_element" id={`question_${id}`}>
 			<QuestionHeader currentQuestion={id} totalQuestion={totalQuestion} previousQuestion={previousQuestion} />
-			<div>
-				<span className="answer_title">{title}</span>
+			<div className="question_body mobile_container">
+				<span className="question_title">{title}</span>
 				<div className="question_answers_container">
 					{answers.map((currentAnswer, i) => (
 						<div
