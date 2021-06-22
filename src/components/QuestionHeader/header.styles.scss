@@ -12,7 +12,7 @@
 
 	text-align: center;
 
-	@media screen and (min-width: 1024px) {
+	@media screen and (min-width: var(--desktop_size)) {
 		padding: 32px;
 	}
 

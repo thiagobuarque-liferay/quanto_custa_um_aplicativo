@@ -14,7 +14,7 @@ const Question = ({ id, title, answers, images, answerQuestion, totalQuestion, p
 					{answers.map((currentAnswer, i) => (
 						<div
 							key={i}
-							className={`answer question_${id}_asnwer`}
+							className={`answer question_${id}_answer`}
 							onClick={answerQuestion}
 							answer-id={i + 1}
 							question-id={id}

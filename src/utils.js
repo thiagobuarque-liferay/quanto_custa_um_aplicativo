@@ -16,7 +16,7 @@ export const fadeInElement = (element) => {
 export const currencyFormatter = new Intl.NumberFormat("pt-BR", {
 	style: "currency",
 	currency: "BRL",
-	maximumSignificantDigits: 3,
+	maximumSignificantDigits: 6,
 });
 
 export const growElementHeight = (element) => {

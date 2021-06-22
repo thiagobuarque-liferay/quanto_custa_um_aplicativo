@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef } from "react";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebookF, faLinkedinIn, faGoogle, faTwitter } from "@fortawesome/free-brands-svg-icons";
@@ -6,15 +6,20 @@ import QuestionsResume from "./QuestionsResume";
 
 import "./results.styles.scss";
 
-const Result = ({ _ref, questions }) => {
+import { currencyFormatter } from "../../utils";
+
+const Results = ({ _ref, questions, userAnswersPrices, goToQuestion, goHome }) => {
+	const $resultBody = useRef(null);
+	const $resultHeader = useRef(null);
+
 	return (
 		<section ref={_ref} id="section_result" className="hide_element">
-			<div className="header">
-				<button className="_btn_previous">
+			<div ref={$resultHeader} className="header" id="result_header">
+				<button className="_btn_previous" onClick={goHome}>
 					<span>←</span> Recomeçar
 				</button>
 			</div>
-			<div id="result_body" className="mobile_container">
+			<div ref={$resultBody} id="result_body" className="mobile_container">
 				<span id="result_section_label">Muito bem... já terminamos!</span>
 				<div id="container_sharing_options">
 					<span id="container_sharing_label">Compartilhe se desejar!</span>
@@ -39,9 +44,16 @@ const Result = ({ _ref, questions }) => {
 				</div>
 				<h2 id="estimative_cost_label">O custo estimado da sua APP é de</h2>
 				<h1 id="final_price" className="blue_highlight">
-					R$ 53.040
+					{currencyFormatter.format(userAnswersPrices.reduce((a, b) => a + b, 0))}
 				</h1>
-				<QuestionsResume questions={questions} />
+
+				<QuestionsResume
+					resultBody={$resultBody}
+					resultHeader={$resultHeader}
+					questions={questions}
+					goToQuestion={goToQuestion}
+				/>
+
 				<p id="projects_announcement">
 					Em Yeeply selecionamos os melhores{" "}
 					<span style={{ fontFamily: "GothamRoundedBold" }}>programadores de APP’s e de WEB’s</span> para o seu projeto.
@@ -61,4 +73,4 @@ const Result = ({ _ref, questions }) => {
 	);
 };
 
-export default Result;
+export default Results;

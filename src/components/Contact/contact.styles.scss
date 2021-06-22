@@ -1,0 +1,68 @@
+#contact_container {
+	width: 100%;
+	height: 100%;
+
+	position: fixed;
+	left: 0;
+	bottom: 0;
+
+	padding: 60px 8px 8px 8px;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	font-family: "Montserrat", "GothamRoundedBook", sans-serif;
+
+	div#__body {
+		width: 100%;
+		max-width: 1150px;
+		height: 100%;
+
+		background: #fff;
+		border-radius: 5px;
+
+		overflow: hidden;
+
+		padding: 8px;
+
+		div#__content {
+			width: 500%;
+			height: 100%;
+
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			background: lightgray;
+		}
+
+		div#__controls {
+			width: 100%;
+			height: 50px;
+
+			background: #82abe0;
+
+			border-radius: 5px;
+		}
+	}
+}
+
+.contact_screen {
+	width: 100%;
+	height: 100%;
+	z-index: 2;
+}
+
+.form_screen_title {
+	font-size: 18px;
+	text-align: center;
+	color: #415b5c;
+	font-weight: 400;
+	margin-left: 8px;
+	margin-right: 8px;
+}
+
+._main_text {
+	color: #4a90e2;
+	font-weight: 400;
+}

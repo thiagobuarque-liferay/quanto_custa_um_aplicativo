@@ -4,18 +4,28 @@ import "./questionsResume.styles.scss";
 
 import { growElementHeight } from "../../../utils";
 
-const QuestionsResume = ({ questions, resultBody }) => {
+const QuestionsResume = ({ resultBody, resultHeader, questions, goToQuestion }) => {
 	const $answeredQuestions = useRef(null);
-	const areAnswersOpened = useRef(false);
+	const isResumeOpened = useRef(false);
 
 	const handleEditAnswersClick = () => {
-		if (!areAnswersOpened.current) {
-			areAnswersOpened.current = true;
+		if (!isResumeOpened.current) {
+			isResumeOpened.current = true;
 			growElementHeight($answeredQuestions.current);
+
+			let headerStyle = window.getComputedStyle(resultHeader.current);
+			let headerHeight = headerStyle.getPropertyValue("height").split("px")[0];
+			resultBody.current.style.marginTop = `${headerHeight}px`;
 		} else {
-			areAnswersOpened.current = false;
+			isResumeOpened.current = false;
 			$answeredQuestions.current.style.height = "0px";
 		}
+	};
+
+	const changeAnswer = (e) => {
+		let questionId = e.target.getAttribute("question-id");
+		questionId = Number(questionId);
+		goToQuestion(questionId, undefined, true);
 	};
 
 	return (
@@ -34,7 +44,9 @@ const QuestionsResume = ({ questions, resultBody }) => {
 								<span className="_title">{question.title}</span>
 								<span className="_current_answer">
 									{question.answers[question.currentAnswer] || "Não respondida"}{" "}
-									<button className="_btn_change_answer">Alterar</button>
+									<button className="_btn_change_answer" onClick={changeAnswer} question-id={i + 1}>
+										Alterar
+									</button>
 								</span>
 							</div>
 						</div>
