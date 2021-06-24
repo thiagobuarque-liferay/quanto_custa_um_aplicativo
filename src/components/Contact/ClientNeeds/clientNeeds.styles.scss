@@ -2,7 +2,6 @@
 
 div#client_needs {
 	width: 100%;
-	height: calc(100% - 50px); // 50px -> controls  height
 	z-index: 1;
 
 	@media screen and (min-width: $desktop_size) {
@@ -19,7 +18,6 @@ div#client_needs {
 		width: 100%;
 		max-width: 940px;
 		margin: 0 auto;
-		padding: 0 8px;
 
 		div#__animated_text_container {
 			width: 100%;
@@ -34,31 +32,21 @@ div#client_needs {
 			color: #415b5c;
 
 			border-radius: 5px;
-
-			p#animated_text {
-				font-size: 16px;
-				line-height: 22px;
-
-				span.animated_text_option {
-					font-weight: 500;
-				}
-			}
 		}
 	}
 
 	div#_questions {
-		margin-top: 5vh;
+		margin-top: 24px;
 		width: 300%;
 
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 
-		transition: all 0.7s ease-out;
+		transition: transform 1s ease-out;
 
 		div.client_needs_question {
 			width: 33.33%;
-			padding: 0 16px;
 
 			text-align: center;
 
@@ -73,23 +61,15 @@ div#client_needs {
 				flex-wrap: wrap;
 
 				button.__option {
-					// width: 100px;
-					flex-basis: calc((100% - 32px) / 2);
-					height: 40px;
-
-					// padding: 16px 0;
-					background: #f3f5f9;
-
+					flex-basis: calc((100% - 16px) / 2);
 					margin: 8px;
+				}
 
-					text-align: center;
-					font-weight: 300;
-					font-size: 14px;
-					color: #403f4c;
-
-					font-family: "Montserrat", sans-serif;
-
-					box-shadow: 0 0 20px 0 rgba(74, 144, 226, 0.3);
+				button.__option:nth-child(even) {
+					margin-right: 0;
+				}
+				button.__option:nth-child(odd) {
+					margin-left: 0;
 				}
 			}
 		}

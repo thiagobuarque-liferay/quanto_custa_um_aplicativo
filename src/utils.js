@@ -33,3 +33,12 @@ export const growElementHeight = (element) => {
 	});
 	element.style.height = `${finalSize}px`;
 };
+
+export const getElementWidthWithoutPadding = (element) => {
+	let computedStyle = window.getComputedStyle(element);
+
+	let elementWidth = element.clientWidth; // width with padding
+
+	elementWidth -= parseFloat(computedStyle.paddingLeft) + parseFloat(computedStyle.paddingRight);
+	return elementWidth;
+};

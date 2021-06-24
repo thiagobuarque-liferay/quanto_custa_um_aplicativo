@@ -21,12 +21,13 @@ const ClientNeeds = ({ currentQuestion, nextQuestion, previousQuestion }) => {
 	const questionsContainer = useRef(null);
 
 	const answerQuestion = () => {
-		console.log(currentQuestion);
-
-		if (currentQuestion >= questions.current.length) nextQuestion();
+		if (currentQuestion + 1 >= questions.current.length) nextQuestion();
 		else {
+			let aux = currentQuestion;
 			nextClientNeed();
+			fadeOutClientNeed(aux + 1);
 			nextQuestion();
+			setTimeout(() => fadeInClientNeed(aux + 2), 600);
 		}
 	};
 
@@ -34,40 +35,60 @@ const ClientNeeds = ({ currentQuestion, nextQuestion, previousQuestion }) => {
 		let styleClientNeeds = window.getComputedStyle(clientNeedsContainer.current);
 		let widthClientNeeds = Number(styleClientNeeds.getPropertyValue("width").split("px")[0]);
 
-		questionsContainer.current.style.transform = `translate(-${widthClientNeeds * 2}px)`;
+		questionsContainer.current.style.transform = `translateX(-${widthClientNeeds * 2}px)`;
+	};
+
+	const fadeInClientNeed = (id) => {
+		let question = document.querySelector(`#client_need_question_${id}`);
+		if (question) {
+			if (question.classList.contains("fade_out")) question.classList.remove("fade_out");
+			question.classList.add("fade_in");
+		}
+	};
+
+	const fadeOutClientNeed = (id) => {
+		let question = document.querySelector(`#client_need_question_${id}`);
+		if (question) {
+			if (question.classList.contains("fade_in")) question.classList.remove("fade_in");
+			question.classList.add("fade_out");
+		}
 	};
 
 	const previousClientNeed = () => (questionsContainer.current.style.transform = `translate(0px)`);
 
 	useEffect(() => {
-		if (currentQuestion < questions.current.length - 1) {
-			previousQuestion();
-			previousClientNeed();
-		}
+		// if (currentQuestion < questions.current.length - 1) {
+		// 	previousQuestion();
+		// 	previousClientNeed();
+		// }
 	}, []);
 
 	return (
 		<div ref={clientNeedsContainer} id="client_needs" className="contact_screen">
+			<h1 className="form_screen_title">
+				Primeiro, diga-nos o que necessita para que o possamos ajudar no seu projeto{" "}
+			</h1>
 			<div id="__top_container">
-				<h1 className="form_screen_title">
-					Primeiro, diga-nos o que necessita para que o possamos ajudar no seu projeto{" "}
-				</h1>
 				<div id="__animated_text_container">
-					<p id="animated_text">
+					<p className="user_needs_console_text" id="animated_text">
 						Necessito de serviços para <span className="animated_text_option">Desenvolvimento</span>
 					</p>
 				</div>
 			</div>
 			<div ref={questionsContainer} id="_questions">
 				{questions.current.map((question, i) => (
-					<div className="client_needs_question" key={i}>
+					<div
+						className={`client_needs_question${i > 0 ? " fade_out" : ``}`}
+						key={i}
+						id={`client_need_question_${i + 1}`}
+					>
 						<span className="_main_text">{question.title}</span>
 						<div className="__options">
 							{question.options.map((option, j) => (
 								<button
 									key={j}
+									className={`__option contact_button`}
 									onClick={answerQuestion}
-									className="__option"
 									option-data={option}
 									referred-question={i + 1}
 								>
