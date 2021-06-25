@@ -3,6 +3,10 @@ div#client_company_info_container {
 		div#company_type_container {
 			h3#company_type_title {
 				font-size: 16px;
+				@media screen and (min-width: $desktop_size) {
+					margin-top: 0;
+					font-size: 18px;
+				}
 			}
 			div#__options {
 				width: 100%;
@@ -14,6 +18,10 @@ div#client_company_info_container {
 				align-items: flex-start;
 				justify-content: center;
 
+				@media screen and (min-width: $desktop_size) {
+					padding-top: 0;
+				}
+
 				div.company_type {
 					width: 75px;
 					display: flex;
@@ -21,8 +29,13 @@ div#client_company_info_container {
 					align-items: center;
 					justify-content: center;
 
-					margin: 0 24px 24px 24px;
+					margin: 0 16px 16px 16px;
 					cursor: pointer;
+
+					@media screen and (min-width: $desktop_size) {
+						margin: 0 0 12px 0px;
+						width: 120px;
+					}
 
 					button.btn__select_company_type {
 						width: 75px;
@@ -41,6 +54,16 @@ div#client_company_info_container {
 						border-radius: 5px;
 
 						pointer-events: none;
+
+						@media screen and (min-width: $large_mobile_size) {
+							width: 80px;
+							height: 80px;
+						}
+
+						@media screen and (min-width: $desktop_size) {
+							width: 90px;
+							height: 90px;
+						}
 
 						div {
 							width: 100%;
@@ -61,13 +84,18 @@ div#client_company_info_container {
 						font-size: 9px;
 						text-align: center;
 						margin-top: 4px;
-
 						cursor: text !important;
+
+						@media screen and (min-width: $large_mobile_size) {
+							font-size: 11px;
+						}
 					}
 				}
 
 				div.company_type:nth-child(4) {
-					margin-left: 0;
+					@media screen and (max-width: $large_mobile_size) {
+						margin-left: 0;
+					}
 					button.btn__select_company_type {
 						div {
 							background-size: 68%;
@@ -75,8 +103,10 @@ div#client_company_info_container {
 					}
 				}
 				div.company_type:nth-child(odd) {
-					margin-right: 0;
-					margin-left: 0;
+					@media screen and (max-width: $large_mobile_size) {
+						margin-right: 0;
+						margin-left: 0;
+					}
 				}
 			}
 		}

@@ -4,12 +4,23 @@ div#client_company_info_container {
 	form {
 		width: 100%;
 		div#form_fields {
+			@media screen and (min-width: $large_mobile_size) {
+				display: grid;
+				grid-template-columns: calc(50% - 18px) calc(50% - 18px);
+				column-gap: 36px;
+			}
 			div._form_item {
 				margin: 16px 0;
 
 				display: flex;
 				flex-direction: column;
 				justify-content: flex-start;
+
+				@media screen and (min-width: $desktop_size) {
+					margin: 4px 0 0 0;
+					height: 94px;
+				}
+
 				.form_field {
 					padding-top: 16px;
 				}
@@ -50,6 +61,14 @@ div#client_company_info_container {
 
 			div#select_job_position {
 				margin-bottom: 8px;
+				span#required_field {
+					font-size: 12px !important;
+					margin-top: 16px;
+
+					@media screen and (min-width: $desktop_size) {
+						font-size: 14px;
+					}
+				}
 				div.select {
 					z-index: 2;
 					cursor: pointer;
@@ -60,13 +79,6 @@ div#client_company_info_container {
 					height: 22px;
 
 					border-bottom: 2px solid #d9d9d9;
-
-					// &:hover {
-					// 	div._options {
-					// 		opacity: 1;
-					// 		pointer-events: all;
-					// 	}
-					// }
 
 					div._current_option {
 						width: 100%;
@@ -84,9 +96,16 @@ div#client_company_info_container {
 							position: relative;
 
 							transition: all 0.1s ease-in;
-							span#option {
+							input[type="text"] {
 								width: 100%;
+								padding: 0;
+								border-bottom: 0;
+								pointer-events: none;
+								font-size: 16px !important;
 							}
+							// span#option {
+							// 	width: 100%;
+							// }
 						}
 
 						span#_dropdown_symbol {
@@ -124,9 +143,6 @@ div#client_company_info_container {
 						}
 					}
 				}
-			}
-			span#required_field {
-				font-size: 12px;
 			}
 		}
 	}

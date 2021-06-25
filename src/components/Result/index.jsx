@@ -8,7 +8,7 @@ import "./results.styles.scss";
 
 import { currencyFormatter } from "../../utils";
 
-const Results = ({ _ref, questions, userAnswersPrices, goToQuestion, goHome }) => {
+const Results = ({ _ref, questions, userAnswersPrices, goToQuestion, goHome, setRenderContactContainer }) => {
 	const $resultBody = useRef(null);
 	const $resultHeader = useRef(null);
 
@@ -67,7 +67,9 @@ const Results = ({ _ref, questions, userAnswersPrices, goToQuestion, goHome }) =
 					exitosos.
 				</p>
 
-				<button className="highlight_button">Crie o seu projeto</button>
+				<button className="highlight_button" onClick={() => setRenderContactContainer(true)}>
+					Crie o seu projeto
+				</button>
 			</div>
 		</section>
 	);

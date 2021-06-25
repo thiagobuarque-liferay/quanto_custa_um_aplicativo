@@ -26,6 +26,7 @@ const App = () => {
 
 	const [questions, setQuestions] = useState(_questions);
 	const [userAnswersPrices, setQuestionsPrices] = useState([]);
+	const [renderContactContainer, setRenderContactContainer] = useState(false);
 
 	const jumpToResult = useRef(false);
 
@@ -188,9 +189,10 @@ const App = () => {
 				userAnswersPrices={userAnswersPrices}
 				goToQuestion={goToQuestion}
 				goHome={goHome}
+				setRenderContactContainer={setRenderContactContainer}
 			/>
 
-			<Contact />
+			<Contact renderContactContainer={renderContactContainer} setRenderContactContainer={setRenderContactContainer} />
 
 			<div id="footer">
 				<p>Patrocinado pela </p>

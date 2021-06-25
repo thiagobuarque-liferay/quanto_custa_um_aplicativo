@@ -12,12 +12,30 @@ div#client_needs {
 			rgba(238, 244, 252, 1) 60%,
 			rgba(255, 255, 255, 1) 60%
 		);
+
+		img#_img_woman {
+			position: absolute;
+			right: 20px;
+			top: calc(50% - 120px);
+			width: 120px;
+		}
+
+		img#_img_phone_man {
+			position: absolute;
+			left: 20px;
+			top: calc(50% - 60px);
+			width: 130px;
+		}
 	}
 
 	div#__top_container {
 		width: 100%;
 		max-width: 940px;
 		margin: 0 auto;
+
+		@media screen and (min-width: $desktop_size) {
+			margin-bottom: 48px;
+		}
 
 		div#__animated_text_container {
 			width: 100%;
@@ -27,11 +45,18 @@ div#client_needs {
 
 			margin: 16px auto 0 auto;
 
-			// background: gray;
-
 			color: #415b5c;
 
 			border-radius: 5px;
+
+			@media screen and (min-width: $desktop_size) {
+				background: #fff;
+				padding: 16px;
+				p.user_needs_console_text {
+					font-size: 18px;
+				}
+				max-height: 150px;
+			}
 		}
 	}
 
@@ -40,15 +65,25 @@ div#client_needs {
 		width: 300%;
 
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: space-between;
 
 		transition: transform 1s ease-out;
+
+		@media screen and (min-width: $desktop_size) {
+			margin-top: 64px;
+		}
 
 		div.client_needs_question {
 			width: 33.33%;
 
 			text-align: center;
+
+			span._main_text {
+				@media screen and (min-width: $large_mobile_size) {
+					font-size: 18px;
+				}
+			}
 
 			div.__options {
 				width: 100%;
@@ -60,9 +95,27 @@ div#client_needs {
 				justify-content: center;
 				flex-wrap: wrap;
 
+				@media screen and (min-width: $desktop_size) {
+					margin-top: 16px;
+				}
+
 				button.__option {
 					flex-basis: calc((100% - 16px) / 2);
 					margin: 8px;
+					max-width: 160px;
+
+					&:hover {
+						font-weight: 300 !important;
+					}
+
+					@media screen and (min-width: $large_mobile_size) {
+						font-size: 16px;
+						padding: 0 8px;
+					}
+					@media screen and (min-width: $desktop_size) {
+						max-width: 200px;
+						font-size: 18px;
+					}
 				}
 
 				button.__option:nth-child(even) {
@@ -74,16 +127,4 @@ div#client_needs {
 			}
 		}
 	}
-}
-
-.error {
-	font-size: 11px;
-	color: #f45b69;
-	margin-top: 8px;
-
-	font-style: italic;
-}
-
-.field_error {
-	border-bottom: 2px solid #d91616 !important;
 }

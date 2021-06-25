@@ -1,3 +1,4 @@
+@import "../../../variables.scss";
 #project_info_container {
 	width: 100%;
 	height: 100%;
@@ -5,13 +6,41 @@
 
 	display: flex;
 	flex-direction: column;
-	align-items: center;
+	// align-items: center;
+
+	@media screen and (min-width: $desktop_size) {
+		background: #fff url(https://widgets.yeeply.com/1618934712/img/road.5171460b.svg) no-repeat center 80%;
+	}
+	p.user_needs_console_text {
+		@media screen and (min-width: $desktop_size) {
+			font-size: 18px;
+		}
+	}
+
+	img#_img_tree_woman {
+		@media screen and (min-width: $desktop_size) {
+			position: absolute;
+			bottom: 120px;
+			left: 20px;
+			width: 120px;
+		}
+	}
+
+	img#_img_tree_man {
+		@media screen and (min-width: $desktop_size) {
+			position: absolute;
+			top: 130px;
+			right: 20px;
+			width: 190px;
+		}
+	}
 
 	div#_project_info_content {
 		width: 100%;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
+		margin-top: 24px;
 
 		div._item_info {
 			width: 100%;
@@ -36,16 +65,25 @@
 	div#_next_button_container {
 		width: 100%;
 		height: 100%;
+		max-height: 250px;
 
 		display: flex;
 		align-items: center;
 		justify-content: center;
+
+		@media screen and (min-width: $desktop_size) {
+			max-height: 100px;
+		}
 
 		button#project_info_next_button {
 			width: 150px;
 
 			&:hover {
 				font-weight: 400;
+			}
+
+			@media screen and (min-width: $desktop_size) {
+				width: 190px;
 			}
 		}
 	}
