@@ -37,7 +37,6 @@ const ClientCompanyInfo = ({ nextQuestion }) => {
 	const checkboxTermAndConditions = useRef(null);
 
 	const [termsAndConditionsAccepted, setTermsAndConditionsAccepted] = useState(false);
-	const [termAndConditionsTouched, setTermAndConditionsTouched] = useState(false);
 
 	const toggleDropdownJobPositions = () => {
 		jobPositionContainer.current.classList.toggle("opened_dropdown_current_option");

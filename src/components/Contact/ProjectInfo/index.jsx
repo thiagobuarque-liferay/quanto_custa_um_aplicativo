@@ -2,9 +2,6 @@ import React from "react";
 
 import "./projectInfo.styles.scss";
 
-import { ReactComponent as ImgTreeWoman } from "../../../images/form/tree_woman.svg";
-import { ReactComponent as ImgTreeMan } from "../../../images/form/tree_man.svg";
-
 const ProjectInfo = ({ nextQuestion }) => {
 	return (
 		<div id="project_info_container" className="contact_screen">
