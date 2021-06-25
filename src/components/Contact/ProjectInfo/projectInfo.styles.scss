@@ -19,21 +19,6 @@
 				font-size: 16px;
 			}
 
-			input,
-			textarea {
-				font-size: 14px;
-				font-weight: 300;
-				color: #3b484f;
-
-				border-bottom: 1px solid #979797;
-
-				&::placeholder {
-					color: #b5b5b5;
-					font-size: 16px;
-					font-style: italic;
-				}
-			}
-
 			input#in_project_name {
 				width: 100%;
 			}

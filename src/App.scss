@@ -39,11 +39,11 @@
 }
 
 .blue_highlight {
-	color: $color-highlight-blue;
+	color: $color_highlight_light_blue;
 }
 
 .highlight_button {
-	background-image: linear-gradient(to left, #7a56f4, $color-highlight-blue);
+	background-image: linear-gradient(to left, #7a56f4, $color_highlight_light_blue);
 
 	border-radius: 5px;
 

@@ -56,13 +56,6 @@ const ClientNeeds = ({ currentQuestion, nextQuestion, previousQuestion }) => {
 
 	const previousClientNeed = () => (questionsContainer.current.style.transform = `translate(0px)`);
 
-	useEffect(() => {
-		// if (currentQuestion < questions.current.length - 1) {
-		// 	previousQuestion();
-		// 	previousClientNeed();
-		// }
-	}, []);
-
 	return (
 		<div ref={clientNeedsContainer} id="client_needs" className="contact_screen">
 			<h1 className="form_screen_title">

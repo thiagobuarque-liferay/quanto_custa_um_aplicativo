@@ -18,6 +18,7 @@ const ProjectInfo = ({ nextQuestion }) => {
 						type="text"
 						name=""
 						id="in_project_name"
+						className="form_field"
 						placeholder="Esse nome será o que usaremos para identificar o seu projeto na plataforma"
 					/>
 				</div>
@@ -25,6 +26,7 @@ const ProjectInfo = ({ nextQuestion }) => {
 					<h3 className="_main_text">Nome para o seu projeto</h3>
 					<textarea
 						name=""
+						className="form_field"
 						id="txt_area_project_requirements"
 						placeholder="Indique-nos todos os detalhes, qual a função especifica ou requisito técnico que possa ajudar-nos a perceber melhor o seu projeto."
 					></textarea>

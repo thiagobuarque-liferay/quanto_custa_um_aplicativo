@@ -75,3 +75,15 @@ div#client_needs {
 		}
 	}
 }
+
+.error {
+	font-size: 11px;
+	color: #f45b69;
+	margin-top: 8px;
+
+	font-style: italic;
+}
+
+.field_error {
+	border-bottom: 2px solid #d91616 !important;
+}
