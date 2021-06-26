@@ -1,3 +1,5 @@
+@import "../../sass/_mixins.scss";
+@import "../../sass/variables.scss";
 #contact_container {
 	div#__controls {
 		width: 100%;
@@ -10,9 +12,7 @@
 
 		padding: 0 16px;
 
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
+		@include flex($align-items: center, $justify-content: space-between);
 
 		background: #fff;
 
@@ -21,9 +21,7 @@
 			height: 32px !important;
 			background-color: #fff;
 
-			display: flex;
-			align-items: center;
-			justify-content: center;
+			@include flexCenter();
 
 			flex-shrink: 0 !important;
 

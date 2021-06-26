@@ -1,5 +1,5 @@
-@import "../../variables.scss";
-@import "./controls.styles.scss";
+@import "../../sass/_mixins.scss";
+@import "../../sass/variables.scss";
 
 #contact_container {
 	z-index: 4;
@@ -12,10 +12,9 @@
 
 	padding: 50px 10px 8px 10px;
 
-	display: flex;
-	justify-content: center;
+	@include flex($justify-content: center);
 
-	transition: all 0.6s ease-in 0.1s !important;
+	transition: transform 0.6s ease-in 0.1s !important;
 
 	background: rgba(0, 0, 0, 0.2);
 
@@ -55,9 +54,7 @@
 		z-index: 2;
 		border-radius: 50%;
 
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		@include flexCenter();
 
 		@media screen and (min-width: $desktop_size) {
 			width: 34px;
@@ -105,9 +102,7 @@
 
 			padding-bottom: 40px;
 
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
+			@include flex($align-items: center, $justify-content: space-between);
 
 			transform: translateX(0px);
 
@@ -269,3 +264,5 @@
 .field_error {
 	border-bottom: 2px solid #d91616 !important;
 }
+
+@import "./controls.styles.scss";

@@ -1,4 +1,5 @@
-@import "../../variables.scss";
+@import "../../sass/_mixins.scss";
+@import "../../sass/variables.scss";
 
 section#section_result {
 	width: 100%;
@@ -10,9 +11,7 @@ section#section_result {
 
 	position: relative;
 
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	@include flexCenter();
 
 	text-align: center;
 
@@ -93,21 +92,14 @@ div#container_sharing_options {
 
 	div#container_sharing_buttons {
 		margin-top: 16px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+
+		@include flexCenter();
 
 		button.share_button {
 			margin: 0 5px;
 			border-radius: 3px;
 
-			display: flex;
-			align-items: center;
-			justify-content: center;
-
-			// @media screen and (min-width: $large_mobile_size){
-
-			// }
+			@include flexCenter();
 
 			.social_brand {
 				width: 35px;

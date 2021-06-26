@@ -1,4 +1,5 @@
-@import "../../../variables.scss";
+@import "../../../sass/_mixins.scss";
+@import "../../../sass/variables.scss";
 
 div#final_screen_container {
 	color: #415b5c;
@@ -75,9 +76,7 @@ div#final_screen_container {
 
 				margin: 0 auto;
 
-				display: flex;
-				align-items: center;
-				justify-content: center;
+				@include flexCenter();
 
 				text-align: center;
 				font-size: 22px;
@@ -141,9 +140,8 @@ div#final_screen_container {
 		width: 100%;
 		height: 180px;
 		padding-top: 32px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+
+		@include flexCenter();
 
 		@media screen and (min-width: $desktop_size) {
 			padding-top: 0px;

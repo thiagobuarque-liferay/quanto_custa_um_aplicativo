@@ -1,3 +1,5 @@
+@import "../../../sass/_mixins.scss";
+@import "../../../sass/variables.scss";
 div#client_company_info_container {
 	form {
 		div#company_type_container {
@@ -8,106 +10,102 @@ div#client_company_info_container {
 					font-size: 18px;
 				}
 			}
-			div#__options {
-				width: 100%;
+		}
+	}
+}
 
-				padding-top: 16px;
+div#company_type_container {
+	div#__options {
+		width: 100%;
 
-				display: flex;
-				flex-wrap: wrap;
-				align-items: flex-start;
-				justify-content: center;
+		padding-top: 16px;
+
+		@include flex($align-items: flex-start, $justify-content: center, $wrap: wrap);
+
+		@media screen and (min-width: $desktop_size) {
+			padding-top: 0;
+		}
+
+		div.company_type {
+			width: 75px;
+
+			@include flex($align-items: center, $justify-content: center, $direction: column);
+
+			margin: 0 16px 16px 16px;
+			cursor: pointer;
+
+			@media screen and (min-width: $desktop_size) {
+				margin: 0 0 12px 0px;
+				width: 120px;
+			}
+
+			button.btn__select_company_type {
+				width: 75px;
+				height: 75px;
+
+				@include flex($align-items: flex-end, $justify-content: flex-end);
+
+				background: #f3f5f9;
+				box-shadow: 0 2px 5px 0 rgba(74, 144, 226, 0.36);
+
+				padding: 0px 2px 0 2px;
+				position: relative;
+
+				border-radius: 5px;
+
+				pointer-events: none;
+
+				@media screen and (min-width: $large_mobile_size) {
+					width: 80px;
+					height: 80px;
+				}
 
 				@media screen and (min-width: $desktop_size) {
-					padding-top: 0;
+					width: 90px;
+					height: 90px;
 				}
 
-				div.company_type {
-					width: 75px;
-					display: flex;
-					flex-direction: column;
-					align-items: center;
-					justify-content: center;
+				div {
+					width: 100%;
+					height: 100%;
 
-					margin: 0 16px 16px 16px;
-					cursor: pointer;
+					background-position: bottom;
+					background-size: 80%;
+					background-repeat: no-repeat;
 
-					@media screen and (min-width: $desktop_size) {
-						margin: 0 0 12px 0px;
-						width: 120px;
-					}
-
-					button.btn__select_company_type {
-						width: 75px;
-						height: 75px;
-
-						display: flex;
-						align-items: flex-end;
-						justify-content: flex-end;
-
-						background: #f3f5f9;
-						box-shadow: 0 2px 5px 0 rgba(74, 144, 226, 0.36);
-
-						padding: 0px 2px 0 2px;
-						position: relative;
-
-						border-radius: 5px;
-
-						pointer-events: none;
-
-						@media screen and (min-width: $large_mobile_size) {
-							width: 80px;
-							height: 80px;
-						}
-
-						@media screen and (min-width: $desktop_size) {
-							width: 90px;
-							height: 90px;
-						}
-
-						div {
-							width: 100%;
-							height: 100%;
-
-							background-position: bottom;
-							background-size: 80%;
-							background-repeat: no-repeat;
-
-							pointer-events: none;
-						}
-					}
-
-					span {
-						font-weight: 300;
-						text-transform: uppercase;
-						color: #415b5c;
-						font-size: 9px;
-						text-align: center;
-						margin-top: 4px;
-						cursor: text !important;
-
-						@media screen and (min-width: $large_mobile_size) {
-							font-size: 11px;
-						}
-					}
+					pointer-events: none;
 				}
+			}
 
-				div.company_type:nth-child(4) {
-					@media screen and (max-width: $large_mobile_size) {
-						margin-left: 0;
-					}
-					button.btn__select_company_type {
-						div {
-							background-size: 68%;
-						}
-					}
+			span {
+				font-weight: 300;
+				text-transform: uppercase;
+				color: #415b5c;
+				font-size: 9px;
+				text-align: center;
+				margin-top: 4px;
+				cursor: text !important;
+
+				@media screen and (min-width: $large_mobile_size) {
+					font-size: 11px;
 				}
-				div.company_type:nth-child(odd) {
-					@media screen and (max-width: $large_mobile_size) {
-						margin-right: 0;
-						margin-left: 0;
-					}
+			}
+		}
+
+		div.company_type:nth-child(4) {
+			@media screen and (max-width: $large_mobile_size) {
+				margin-left: 0;
+			}
+			button.btn__select_company_type {
+				div {
+					background-size: 68%;
 				}
+			}
+		}
+		div.company_type:nth-child(odd) {
+			@media screen and (max-width: $large_mobile_size) {
+				margin-right: 0;
+				margin-left: 0;
 			}
 		}
 	}

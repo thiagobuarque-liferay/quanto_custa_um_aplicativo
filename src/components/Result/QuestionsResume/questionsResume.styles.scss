@@ -1,4 +1,5 @@
-@import "../../../variables.scss";
+@import "../../../sass/_mixins.scss";
+@import "../../../sass/variables.scss";
 
 div#container_edit_questions {
 	width: 100%;
@@ -34,17 +35,13 @@ div#container_edit_questions {
 		div._question {
 			color: $background-color;
 
-			display: flex;
-			align-items: center;
-			justify-content: flex-start;
+			@include flex($align-items: center, $justify-content: flex-start);
 
 			border-bottom: 1px solid #cccccc;
 
 			padding: 16px 0;
 			div._img_container {
-				display: flex;
-				align-items: center;
-				justify-content: center;
+				@include flexCenter();
 
 				margin-right: 16px;
 				img {

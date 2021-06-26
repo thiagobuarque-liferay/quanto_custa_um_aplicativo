@@ -1,13 +1,5 @@
-// :root {
-// 	--background-color: #3d3935;
-// 	--color-highlight-blue: #14e2cd;
-
-// 	--medium_mobile_size: 480px;
-// 	--large_mobile_size: 680px;
-// 	--desktop_size: 1024px;
-// }
-// @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap');
-@import "./variables.scss";
+@import "./sass/_mixins.scss";
+@import "./sass/variables.scss";
 * {
 	box-sizing: border-box;
 }
@@ -32,11 +24,7 @@ body {
 
 	font-weight: 300;
 
-	display: flex;
-	align-items: center;
-	justify-content: center;
-
-	// padding: 0 16px;
+	@include flexCenter();
 }
 
 button,
