@@ -8,15 +8,16 @@
 
 #footer {
 	width: 100%;
+
 	position: fixed;
-	bottom: 15px;
-	right: 15px;
+	bottom: 0px;
+	right: 0;
+
+	padding: 16px;
+
+	background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0), #3d3935);
 
 	@include flex($align-items: center, $justify-content: flex-end);
-
-	@media screen and (min-width: $large_mobile_size) {
-		right: 25px;
-	}
 
 	> p {
 		margin: 0 10px 0 0;

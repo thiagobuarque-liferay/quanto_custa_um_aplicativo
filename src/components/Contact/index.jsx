@@ -16,7 +16,6 @@ const Contact = ({ renderContactContainer, setRenderContactContainer }) => {
 	const btnPreviousScreen = useRef(null);
 	const btnNextScreen = useRef(null);
 	const containerControls = useRef(null);
-
 	const contentContainer = useRef(null);
 	const contactBodyContainer = useRef(null);
 	const emptyContainer = useRef(null);

@@ -22,6 +22,7 @@ section#section_result {
 
 	div#result_body {
 		transition: all 0.5s ease-in;
+		padding-top: 16px;
 		h2#estimative_cost_label,
 		h1#final_price {
 			font-family: "GothamRoundedBold";
@@ -37,6 +38,7 @@ section#section_result {
 		h2#estimative_cost_label {
 			font-size: 20px;
 			margin-top: 18px;
+			margin-bottom: 16px;
 			@media screen and (min-width: $large_mobile_size) {
 				font-size: 32px;
 			}
@@ -44,7 +46,7 @@ section#section_result {
 
 		h1#final_price {
 			font-size: 40px;
-			margin: 25px 0;
+			margin: 16px 0 24px 0;
 			@media screen and (min-width: $large_mobile_size) {
 				font-size: 80px;
 			}

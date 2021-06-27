@@ -187,9 +187,6 @@ const ClientCompanyInfo = ({ nextQuestion }) => {
 													onBlur={formik.handleBlur}
 													value={formik.values.jobPosition}
 												/>
-												{/* <span ref={currentJobPositionSpan} id="option">
-											Escolha uma opção
-										</span> */}
 											</div>
 											<span id="_dropdown_symbol">▼</span>
 										</div>

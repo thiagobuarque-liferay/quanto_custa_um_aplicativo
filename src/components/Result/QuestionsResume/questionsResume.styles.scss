@@ -40,6 +40,11 @@ div#container_edit_questions {
 			border-bottom: 1px solid #cccccc;
 
 			padding: 16px 0;
+
+			@media screen and (min-width: $desktop_size) {
+				padding: 16px;
+			}
+
 			div._img_container {
 				@include flexCenter();
 
@@ -63,6 +68,7 @@ div#container_edit_questions {
 
 			span._current_answer {
 				font-family: "GothamRoundedBold";
+				line-height: 1.4;
 				margin-top: 4px;
 
 				button._btn_change_answer {

@@ -8,12 +8,12 @@ import "./results.styles.scss";
 
 import { currencyFormatter } from "../../utils";
 
-const Results = ({ _ref, questions, userAnswersPrices, goToQuestion, goHome, setRenderContactContainer }) => {
+const Results = ({ resultsSection, questions, userAnswersPrices, goToQuestion, goHome, setRenderContactContainer }) => {
 	const $resultBody = useRef(null);
 	const $resultHeader = useRef(null);
 
 	return (
-		<section ref={_ref} id="section_result" className="hide_element">
+		<section ref={resultsSection} id="section_result" className="hide_element">
 			<div ref={$resultHeader} className="header" id="result_header">
 				<button className="_btn_previous" onClick={goHome}>
 					<span>←</span> Recomeçar

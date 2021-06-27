@@ -2,7 +2,7 @@ import React from "react";
 
 import "./question.styles.scss";
 
-import QuestionHeader from "../QuestionHeader";
+import QuestionHeader from "../QuestionHeader/";
 
 const Question = ({ id, title, answers, images, answerQuestion, totalQuestion, previousQuestion }) => {
 	return (

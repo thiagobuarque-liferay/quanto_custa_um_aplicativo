@@ -18,22 +18,20 @@ const setRootHeight = () => (document.getElementById("root").style.height = wind
 
 const App = () => {
 	const currentQuestion = useRef(0);
-	const refHome = useRef(null);
-	const refResults = useRef(null);
+	const homeSection = useRef(null);
+	const resultsSection = useRef(null);
 	const areQuestionsImagesLoaded = useRef(false);
 	const questionsContainers = useRef([]);
 	const timeLastAnswerQuestion = useRef(new Date());
+	const jumpToResult = useRef(false);
 
 	const [questions, setQuestions] = useState(_questions);
 	const [userAnswersPrices, setQuestionsPrices] = useState([]);
 	const [renderContactContainer, setRenderContactContainer] = useState(false);
 
-	const jumpToResult = useRef(false);
+	const QUESTION_CHANGING_TRANSITION_DELAY = 1200;
 
-	// Tempo total de todas as animações e delays ao trocar de uma questão para outra.
-	const QUESTION_CHANGING_TRANSITION_TIME = 1200;
-
-	const FADE_IN_OUT_TIME = 200;
+	const QUESTION_FADE_IN_OUT_DELAY = 200;
 	const goToQuestion = (questionId, answerId, _jumpToResult) => {
 		currentQuestion.current = questionId;
 
@@ -41,17 +39,17 @@ const App = () => {
 		if (_jumpToResult) {
 			jumpToResult.current = _jumpToResult;
 			questionToBeChanged = questionId;
-			fadeOutElement(refResults.current);
+			fadeOutElement(resultsSection.current);
 		}
 
-		if (currentQuestion.current === 1) fadeOutElement(refHome.current);
+		if (currentQuestion.current === 1 && !_jumpToResult) fadeOutElement(homeSection.current);
 		else if (currentQuestion.current > 1 && currentQuestion.current <= questions.length) {
 			fadeOutElement(questionsContainers.current[currentQuestion.current - 2]);
 		}
 		setTimeout(() => {
 			if (currentQuestion.current > 1 && answerId) updateCurrentPrice(answerId, questionToBeChanged);
 			fadeInElement(questionsContainers.current[currentQuestion.current - 1]);
-		}, FADE_IN_OUT_TIME);
+		}, QUESTION_FADE_IN_OUT_DELAY);
 	};
 
 	const previousQuestion = () => {
@@ -61,7 +59,7 @@ const App = () => {
 		fadeOutElement(questionsContainers.current[currentQuestion.current]);
 		setTimeout(() => {
 			fadeInElement(questionsContainers.current[currentQuestion.current - 1]);
-		}, FADE_IN_OUT_TIME);
+		}, QUESTION_FADE_IN_OUT_DELAY);
 	};
 
 	const updateQuestionAnswer = (answerId, questionId) => {
@@ -70,7 +68,7 @@ const App = () => {
 		setQuestions(aux);
 	};
 
-	const setFinalPriceToAllQuestions = (auxCurrentPrice, totalPrice) => {
+	const setFinalPriceToAllQuestions = (totalPrice) => {
 		let allQuestionsSpanPrice = document.querySelectorAll(`.question > .header > span.app_price`);
 		let formattedPrice = currencyFormatter.format(totalPrice);
 		[...allQuestionsSpanPrice].forEach((spanPrice) => (spanPrice.innerHTML = formattedPrice));
@@ -91,7 +89,7 @@ const App = () => {
 			}
 			return a + b;
 		}, 0);
-		if (auxCurrentPrice.length === questions.length) setFinalPriceToAllQuestions(auxCurrentPrice, totalPrice);
+		if (auxCurrentPrice.length === questions.length) setFinalPriceToAllQuestions(totalPrice);
 
 		setQuestionsPrices(auxCurrentPrice);
 	};
@@ -105,17 +103,20 @@ const App = () => {
 	};
 
 	const showResults = (answerId) => {
-		if (jumpToResult.current) jumpToResult.current = false;
+		if (jumpToResult.current) {
+			jumpToResult.current = false;
+		}
 		fadeOutElement(questionsContainers.current[currentQuestion.current - 1]);
 		setTimeout(() => {
 			updateCurrentPrice(answerId, currentQuestion.current);
-			fadeInElement(refResults.current);
-		}, FADE_IN_OUT_TIME);
+			fadeInElement(resultsSection.current);
+		}, QUESTION_FADE_IN_OUT_DELAY);
 	};
 
-	const ANSWER_SELECTION_TIME = 1000;
+	const ANSWER_SELECTION_DELAY = 1000;
 	const answerQuestion = (e) => {
-		if (Date.parse(new Date()) - Date.parse(timeLastAnswerQuestion.current) < QUESTION_CHANGING_TRANSITION_TIME) return;
+		if (Date.parse(new Date()) - Date.parse(timeLastAnswerQuestion.current) < QUESTION_CHANGING_TRANSITION_DELAY)
+			return;
 		else timeLastAnswerQuestion.current = new Date();
 
 		const targetClass = e.target.getAttribute("class");
@@ -128,10 +129,10 @@ const App = () => {
 
 		updateQuestionAnswer(answerId, questionId);
 		if (currentQuestion.current + 1 > questions.length || jumpToResult.current) {
-			setTimeout(() => showResults(answerId), ANSWER_SELECTION_TIME);
+			setTimeout(() => showResults(answerId), ANSWER_SELECTION_DELAY);
 		} else {
 			let nextQuestion = currentQuestion.current + 1;
-			setTimeout(() => goToQuestion(nextQuestion, answerId), ANSWER_SELECTION_TIME);
+			setTimeout(() => goToQuestion(nextQuestion, answerId), ANSWER_SELECTION_DELAY);
 		}
 	};
 
@@ -145,21 +146,22 @@ const App = () => {
 		setQuestionsPrices([]);
 	};
 
-	const goHome = () => {
-		fadeOutElement(refResults.current);
-		restoreAppInitialState();
-		fadeInElement(refHome.current);
+	const loadQuestionsImages = () => {
+		areQuestionsImagesLoaded.current = true;
+		let aux = [...questions];
+		aux.forEach((question) => {
+			question.images.forEach((img, i) => (question.images[i] = require(`./images/answers/${img}.png`)));
+		});
+		setQuestions(aux);
 	};
 
-	if (!areQuestionsImagesLoaded.current)
-		(async () => {
-			areQuestionsImagesLoaded.current = true;
-			let aux = [...questions];
-			aux.forEach((question) => {
-				question.images.forEach((img, i) => (question.images[i] = require(`./images/answers/${img}.png`)));
-			});
-			setQuestions(aux);
-		})();
+	const goHome = () => {
+		fadeOutElement(resultsSection.current);
+		restoreAppInitialState();
+		fadeInElement(homeSection.current);
+	};
+
+	if (!areQuestionsImagesLoaded.current) loadQuestionsImages();
 
 	useEffect(() => {
 		questionsContainers.current = [...document.getElementsByClassName("question")];
@@ -167,7 +169,7 @@ const App = () => {
 
 	return (
 		<>
-			<Home _ref={refHome} nextQuestion={() => goToQuestion(1)} />
+			<Home _ref={homeSection} nextQuestion={() => goToQuestion(1)} />
 
 			{questions.map((question, i) => {
 				return (
@@ -184,7 +186,7 @@ const App = () => {
 				);
 			})}
 			<Results
-				_ref={refResults}
+				resultsSection={resultsSection}
 				questions={questions}
 				userAnswersPrices={userAnswersPrices}
 				goToQuestion={goToQuestion}
