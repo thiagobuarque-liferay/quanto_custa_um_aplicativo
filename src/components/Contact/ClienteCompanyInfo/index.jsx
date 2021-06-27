@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 
 import { useFormik } from "formik";
 
-import "./clientCompanyInfo.styles.scss";
+import "./clientCompanyInfo.styles.css";
 
 import PortugalFlag from "../../../images/portugal-flag.png";
 

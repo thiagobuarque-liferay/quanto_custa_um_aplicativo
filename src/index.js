@@ -4,7 +4,7 @@ import ReactDOM from "react-dom";
 import "./font/gotham-rounded.css";
 import "./font/montserrat.css";
 import "./_normalize.css";
-import "./index.scss";
+import "./index.css";
 
 import App from "./App";
 

@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef } from "react";
 
-import "./clientNeeds.styles.scss";
+import "./clientNeeds.styles.css";
 
 const QUESTIONS = [
 	{

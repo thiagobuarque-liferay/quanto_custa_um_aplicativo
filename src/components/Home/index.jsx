@@ -2,7 +2,7 @@ import React from "react";
 
 import ImgIntro from "../../images/intro.png";
 
-import "./home.styles.scss";
+import "./home.styles.css";
 
 const Home = ({ _ref, nextQuestion }) => {
 	return (

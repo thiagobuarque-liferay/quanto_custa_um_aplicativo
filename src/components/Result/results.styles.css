@@ -25,6 +25,7 @@ section#section_result div#result_header {
 section#section_result div#result_body {
   -webkit-transition: all 0.5s ease-in;
   transition: all 0.5s ease-in;
+  padding-top: 16px;
 }
 
 section#section_result div#result_body h2#estimative_cost_label,
@@ -45,6 +46,7 @@ section#section_result div#result_body span#result_section_label {
 section#section_result div#result_body h2#estimative_cost_label {
   font-size: 20px;
   margin-top: 18px;
+  margin-bottom: 16px;
 }
 
 @media screen and (min-width: 680px) {
@@ -55,7 +57,7 @@ section#section_result div#result_body h2#estimative_cost_label {
 
 section#section_result div#result_body h1#final_price {
   font-size: 40px;
-  margin: 25px 0;
+  margin: 16px 0 24px 0;
 }
 
 @media screen and (min-width: 680px) {

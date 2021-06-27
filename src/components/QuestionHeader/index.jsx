@@ -1,6 +1,6 @@
 import React from "react";
 
-import "./header.styles.scss";
+import "./header.styles.css";
 
 const QuestionHeader = ({ currentQuestion, totalQuestion, previousQuestion }) => {
 	return (

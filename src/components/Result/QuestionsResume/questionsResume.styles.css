@@ -44,6 +44,12 @@ div#container_edit_questions div#_answered_questions div._question {
   padding: 16px 0;
 }
 
+@media screen and (min-width: 1024px) {
+  div#container_edit_questions div#_answered_questions div._question {
+    padding: 16px;
+  }
+}
+
 div#container_edit_questions div#_answered_questions div._question div._img_container {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -73,6 +79,7 @@ div#container_edit_questions div#_answered_questions div._answer span._title {
 
 div#container_edit_questions div#_answered_questions div._answer span._current_answer {
   font-family: "GothamRoundedBold";
+  line-height: 1.4;
   margin-top: 4px;
 }
 

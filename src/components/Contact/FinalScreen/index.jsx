@@ -1,6 +1,6 @@
 import React from "react";
 
-import "./finalScreen.styles.scss";
+import "./finalScreen.styles.css";
 
 const FinalScreen = ({ hideContactContainer }) => {
 	return (

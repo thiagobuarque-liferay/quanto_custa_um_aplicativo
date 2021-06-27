@@ -1,6 +1,6 @@
 import React from "react";
 
-import "./question.styles.scss";
+import "./question.styles.css";
 
 import QuestionHeader from "../QuestionHeader/";
 

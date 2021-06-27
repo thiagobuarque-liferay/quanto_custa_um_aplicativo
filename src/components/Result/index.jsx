@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebookF, faLinkedinIn, faGoogle, faTwitter } from "@fortawesome/free-brands-svg-icons";
 import QuestionsResume from "./QuestionsResume";
 
-import "./results.styles.scss";
+import "./results.styles.css";
 
 import { currencyFormatter } from "../../utils";
 

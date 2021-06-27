@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import "./App.scss";
+import "./App.css";
 
 import Home from "./components/Home";
 import Question from "./components/Question";

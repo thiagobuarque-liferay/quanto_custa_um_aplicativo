@@ -1,6 +1,6 @@
 import React, { useRef } from "react";
 
-import "./questionsResume.styles.scss";
+import "./questionsResume.styles.css";
 
 import { growElementHeight } from "../../../utils";
 

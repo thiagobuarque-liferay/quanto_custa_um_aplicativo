@@ -1,6 +1,6 @@
 import React from "react";
 
-import "./projectInfo.styles.scss";
+import "./projectInfo.styles.css";
 
 const ProjectInfo = ({ nextQuestion }) => {
 	return (

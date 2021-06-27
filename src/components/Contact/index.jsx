@@ -1,6 +1,6 @@
 import React, { useState, useRef } from "react";
 
-import "./contact.styles.scss";
+import "./contact.styles.css";
 
 import ClientNeeds from "./ClientNeeds";
 import ClientCompanyInfo from "./ClienteCompanyInfo";
